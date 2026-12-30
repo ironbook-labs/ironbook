@@ -1,6 +1,6 @@
 [tools]
 node = "24"
-pnpm = "12.8.1"
+pnpm = "11.1.2"
 
 [tasks."setup"]
 description = "Setup NextJS Documentation Site"
