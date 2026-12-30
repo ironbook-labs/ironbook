@@ -5,14 +5,14 @@ description = "A Digital Dinancial Ledger"
 readme = "README.md"
 requires-python = "==3.11.9"
 dependencies = [
-    "django==5.2.17",
+    "django==5.2.20",
     "django-cors-headers==4.9.0",
     "django-environ==0.13.0",
-    "django-tailwind[cookiecutter,honcho,reload]==4.4.2",
+    "django-tailwind[cookiecutter,honcho,reload]==4.6.0",
     "djangorestframework==3.18.2",
     "honcho==2.0.0",
     "whitenoise==6.12.0",
-    "sqlparse==0.6.0",
+    "sqlparse==0.6.1",
     "uvicorn==0.54.0",
     "urllib3==2.8.0",
     "certifi==2026.10.18",
