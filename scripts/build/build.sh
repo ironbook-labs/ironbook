@@ -55,7 +55,7 @@ build_android() {
 
   (
     cd "$ANDROID_DIR"
-    ./gradlew assembleRelease
+    mise exec -- ./gradlew assembleRelease --stacktrace
   )
 
   echo "✔ Android build complete."
@@ -80,8 +80,10 @@ build_windows_installer() {
   chmod -R a+rwx "$installer_dir"
 
   docker run --rm \
+    --security-opt apparmor=unconfined \
+    --security-opt seccomp=unconfined \
     -v "$installer_dir:/work" \
-    docker.io/amake/innosetup \
+    docker.io/amake/innosetup:innosetup6-bullseye \
     /work/installer.iss
 
   cp "$installer_dir/Output/IronBook-Setup.exe" \
