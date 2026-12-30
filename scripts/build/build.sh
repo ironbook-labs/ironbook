@@ -81,6 +81,7 @@ build_windows_installer() {
 
   docker run --rm \
     --security-opt apparmor=unconfined \
+    --security-opt seccomp=unconfined \
     -v "$installer_dir:/work" \
     docker.io/amake/innosetup:innosetup6-bullseye \
     /work/installer.iss
