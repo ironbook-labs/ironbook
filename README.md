@@ -34,7 +34,7 @@ This project is divided into multiple parts as following:
 
 #### Linux
 
-1. Install [Nix] (https://nixos.org/download/)
+1. Install [Nix](https://nixos.org/download/)
 2. Clone the repo
 3. Run `./scripts/ironbook.sh setup`
 
