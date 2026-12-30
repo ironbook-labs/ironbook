@@ -12,9 +12,26 @@ ENV MISE_CACHE_DIR="/mise/cache"
 ENV PATH="/mise/shims:$PATH"
 
 WORKDIR /app
+
+# Copy Mise configuration.
 COPY mise.toml ./
-RUN mise trust && mise install && mise run setup
+
+# Trust configuration and install Node.js and pnpm.
+RUN mise trust && mise install
+
+# Copy dependency manifests before installing dependencies.
+COPY package.json ./
+
+# If an app-local pnpm lockfile exists, copy it here too:
+COPY pnpm-lock.yaml ./
+
+# Install dependencies.
+RUN mise run setup
+
+# Copy the remaining application files.
 COPY . .
 
+# Build the static Next.js application.
 RUN mise exec -- pnpm run build
+
 CMD ["mise", "exec", "--", "pnpx", "serve", "out"]
